@@ -1,0 +1,14 @@
+# Monthly update PRs into main. Review, merge, then deploy from main.
+# Security fixes come separately as soon as GitHub knows about them
+# (Settings > Code security > Dependabot security updates).
+version: 2
+updates:
+  # Base images in the Dockerfiles and compose file that r4 runs.
+  - package-ecosystem: docker
+    directory: /deploy/docs
+    schedule:
+      interval: monthly
+  - package-ecosystem: docker-compose
+    directory: /deploy/docs
+    schedule:
+      interval: monthly
