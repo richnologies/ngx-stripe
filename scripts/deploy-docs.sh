@@ -55,6 +55,6 @@ rsync -az --inplace deploy/docs/nginx.conf "$HOST:$DIR/nginx/docs.conf"
 rsync -az --delete-after --delay-updates "$SITE/" "$HOST:$DIR/runtime/docs/"
 
 # `up -d` recreates the container only when the compose file changed; reload picks up nginx.conf.
-ssh "$HOST" "cd '$DIR' && docker compose up -d && docker compose exec -T docs nginx -s reload"
+ssh "$HOST" "cd '$DIR' && docker compose pull -q && docker compose up -d && docker compose exec -T docs nginx -s reload"
 
 echo "✓ deployed $(git rev-parse --short HEAD) to $HOST"
