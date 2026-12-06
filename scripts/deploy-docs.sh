@@ -23,6 +23,13 @@ SITE="$ROOT/dist/ngx-stripe-docs/browser"
 
 cd "$ROOT"
 
+# Refuse to deploy a branch that lacks main: it would undo fixes already on the
+# server. ALLOW_STALE_DEPLOY=1 skips it.
+if [ -z "${ALLOW_STALE_DEPLOY:-}" ]; then
+  if git remote get-url origin >/dev/null 2>&1; then git fetch -q origin main; BASE=origin/main; else BASE=main; fi
+  git merge-base --is-ancestor "$BASE" HEAD || { echo "error: HEAD is missing commits from $BASE; merge $BASE first" >&2; exit 1; }
+fi
+
 if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
   echo "warning: deploying a working tree with uncommitted changes" >&2
 fi
@@ -48,6 +55,6 @@ rsync -az --inplace deploy/docs/nginx.conf "$HOST:$DIR/nginx/docs.conf"
 rsync -az --delete-after --delay-updates "$SITE/" "$HOST:$DIR/runtime/docs/"
 
 # `up -d` recreates the container only when the compose file changed; reload picks up nginx.conf.
-ssh "$HOST" "cd '$DIR' && docker compose up -d && docker compose exec -T docs nginx -s reload"
+ssh "$HOST" "cd '$DIR' && docker compose pull -q && docker compose up -d && docker compose exec -T docs nginx -s reload"
 
 echo "✓ deployed $(git rev-parse --short HEAD) to $HOST"
