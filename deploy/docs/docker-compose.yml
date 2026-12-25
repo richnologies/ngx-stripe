@@ -10,7 +10,7 @@
 services:
   docs:
     container_name: ngx-stripe-docs
-    image: nginx:1.30-alpine
+    image: nginx:1.31-alpine
     restart: unless-stopped
     environment:
       VIRTUAL_HOST: ngx-stripe.dev,www.ngx-stripe.dev
