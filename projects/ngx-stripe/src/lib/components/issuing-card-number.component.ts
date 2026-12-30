@@ -57,6 +57,7 @@ export class StripeIssuingCardNumberDisplayComponent implements OnInit, OnChange
   @Input() stripe!: StripeServiceInterface;
 
   @Output() load = new EventEmitter<StripeIssuingCardNumberDisplayElement>();
+  @Output() ready = new EventEmitter<{ elementType: 'issuingCardNumberDisplay' }>();
 
   elements!: StripeElements;
   state: 'notready' | 'starting' | 'ready' = 'notready';
@@ -121,6 +122,8 @@ export class StripeIssuingCardNumberDisplayComponent implements OnInit, OnChange
     destroyStripeElement(this.element);
 
     this.element = this.elements.create('issuingCardNumberDisplay', options);
+    this.element.on('ready', (ev) => this.ready.emit(ev));
+
     this.element.mount(this.stripeElementRef.nativeElement);
 
     this.load.emit(this.element);

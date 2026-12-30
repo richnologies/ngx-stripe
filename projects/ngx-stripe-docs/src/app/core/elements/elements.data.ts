@@ -28,7 +28,12 @@ export const NGSTR_ELEMENTS: NgStrElementEntry[] = [
       "ready",
       "escape",
       "loaderror",
-      "fieldchange"
+      "loaderstart",
+      "fieldchange",
+      "carddetailschange",
+      "savedpaymentmethodupdate",
+      "savedpaymentmethodremove",
+      "availablepaymentmethodschange"
     ],
     "methods": [
       "fetchUpdates()",
@@ -71,7 +76,8 @@ export const NGSTR_ELEMENTS: NgStrElementEntry[] = [
       "confirm",
       "cancel",
       "shippingaddresschange",
-      "shippingratechange"
+      "shippingratechange",
+      "availablepaymentmethodschange"
     ],
     "methods": [
       "update(options)"
@@ -334,7 +340,9 @@ export const NGSTR_ELEMENTS: NgStrElementEntry[] = [
       "change",
       "focus",
       "ready",
-      "escape"
+      "escape",
+      "loaderror",
+      "networkschange"
     ],
     "methods": [
       "update(options)"
@@ -363,7 +371,9 @@ export const NGSTR_ELEMENTS: NgStrElementEntry[] = [
       "change",
       "focus",
       "ready",
-      "escape"
+      "escape",
+      "loaderror",
+      "networkschange"
     ],
     "methods": [
       "update(options)"

@@ -300,6 +300,24 @@
           </tr>
           <tr>
             <td class="px-6 py-4  text-sm font-medium text-gray-900">
+              &#64;Output() <br />
+              loaderror: EventEmitter&lt;&#123; elementType: 'card'; error: StripeError &#125;&gt;
+            </td>
+            <td class="px-6 py-4  text-sm text-gray-500">
+              Triggered when the Element fails to load.
+            </td>
+          </tr>
+          <tr>
+            <td class="px-6 py-4  text-sm font-medium text-gray-900">
+              &#64;Output() <br />
+              networkschange: EventEmitter&lt;&#123; elementType: 'card' &#125;&gt;
+            </td>
+            <td class="px-6 py-4  text-sm text-gray-500">
+              Triggered when the card networks the Element can offer change, for example once it detects a co-badged card.
+            </td>
+          </tr>
+          <tr>
+            <td class="px-6 py-4  text-sm font-medium text-gray-900">
               element: StripeCardElement
             </td>
             <td class="px-6 py-4  text-sm text-gray-500">
@@ -452,6 +470,24 @@
             </td>
             <td class="px-6 py-4  text-sm text-gray-500">
               Triggered when the escape key is pressed within an Element.
+            </td>
+          </tr>
+          <tr>
+            <td class="px-6 py-4  text-sm font-medium text-gray-900">
+              &#64;Output() <br />
+              loaderror: EventEmitter&lt;&#123; elementType: 'cardNumber'; error: StripeError &#125;&gt;
+            </td>
+            <td class="px-6 py-4  text-sm text-gray-500">
+              Triggered when the Element fails to load.
+            </td>
+          </tr>
+          <tr>
+            <td class="px-6 py-4  text-sm font-medium text-gray-900">
+              &#64;Output() <br />
+              networkschange: EventEmitter&lt;&#123; elementType: 'cardNumber' &#125;&gt;
+            </td>
+            <td class="px-6 py-4  text-sm text-gray-500">
+              Triggered when the card networks the Element can offer change, for example once it detects a co-badged card.
             </td>
           </tr>
           <tr>

@@ -17,7 +17,7 @@
       "needsClientSecret": true,
       "summary": "Collect payment details for many methods in one Element. Prefer this over Card Elements for new integrations.",
       "notes": "Wrap in ngx-stripe-elements. Set clientSecret on the parent Elements options before create — nested Elements cannot update clientSecret later. Use @if until the secret exists. doNotCreateUntilClientSecretIsSet defers implicit (non-parent) create.",
-      "outputs": ["load", "blur", "change", "focus", "ready", "escape", "loaderror", "fieldchange"],
+      "outputs": ["load", "blur", "change", "focus", "ready", "escape", "loaderror", "loaderstart", "fieldchange", "carddetailschange", "savedpaymentmethodupdate", "savedpaymentmethodremove", "availablepaymentmethodschange"],
       "methods": ["fetchUpdates()", "update(options)", "collapse()"],
       "extraInputs": [
         {
@@ -42,7 +42,7 @@
       "needsClientSecret": true,
       "summary": "Wallet buttons (Apple Pay, Google Pay, Link, PayPal, …) in one Element. Replacement path for Payment Request Button on endive.",
       "notes": "Parent ngx-stripe-elements with a PaymentIntent/SetupIntent clientSecret, or deferred mode + amount (see Express Checkout docs). Bind (clicked) not (click). Confirm via stripe.confirmPayment with the same Elements instance. Checkout Sessions ui_mode=elements use initCheckoutElementsSdk instead.",
-      "outputs": ["load", "blur", "focus", "ready", "escape", "loaderror", "clicked", "confirm", "cancel", "shippingaddresschange", "shippingratechange"],
+      "outputs": ["load", "blur", "focus", "ready", "escape", "loaderror", "clicked", "confirm", "cancel", "shippingaddresschange", "shippingratechange", "availablepaymentmethodschange"],
       "methods": ["update(options)"]
     },
     {
@@ -209,7 +209,7 @@
       "needsClientSecret": false,
       "summary": "Single iframe for card number, expiry, and CVC. Prefer Payment Element for new work.",
       "notes": "Split fields use ngx-stripe-card-number, ngx-stripe-card-expiry, ngx-stripe-card-cvc inside ngx-stripe-card-group.",
-      "outputs": ["load", "blur", "change", "focus", "ready", "escape"],
+      "outputs": ["load", "blur", "change", "focus", "ready", "escape", "loaderror", "networkschange"],
       "methods": ["update(options)"]
     },
     {
@@ -227,7 +227,7 @@
       "needsClientSecret": false,
       "summary": "Split Card Element — number field. Use with ngx-stripe-card-group.",
       "notes": "Must sit with expiry and CVC in the same card group.",
-      "outputs": ["load", "blur", "change", "focus", "ready", "escape"],
+      "outputs": ["load", "blur", "change", "focus", "ready", "escape", "loaderror", "networkschange"],
       "methods": ["update(options)"]
     },
     {

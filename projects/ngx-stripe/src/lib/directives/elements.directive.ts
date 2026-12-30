@@ -73,7 +73,7 @@ export class StripeElementsDirective implements OnInit, OnChanges {
           return acc;
         }, {});
 
-        this._elements.update(payload);
+        this.warnOnUpdateError(this._elements.update(payload));
       } else {
         this._elements = (await this.stripeElementsService.elements(stripe, elementsOptions).toPromise())!;
         this.elements.emit(this._elements);
@@ -99,9 +99,22 @@ export class StripeElementsDirective implements OnInit, OnChanges {
     return from(this._elements.fetchUpdates());
   }
 
-  update(options: StripeElementsUpdateOptions) {
+  /**
+   * Returns Stripe's own promise. From `@stripe/stripe-js` 10.5 it resolves with `{ error }` when the update fails.
+   * The return type follows the installed `@stripe/stripe-js`, so the published typings work from 10.3 on.
+   */
+  update(options: StripeElementsUpdateOptions): ReturnType<StripeElements['update']> | null {
     if (!this._elements) return null;
     return this._elements.update(options);
+  }
+
+  /** `[elementsOptions]` changes call `elements.update()` for you, so a failed update would otherwise go unnoticed. */
+  private warnOnUpdateError(result: Promise<unknown>) {
+    if (!isDevMode()) return;
+    Promise.resolve(result).then((value) => {
+      const error = (value as { error?: { message?: string } } | undefined)?.error;
+      if (error) console.warn('[ngx-stripe] elements.update() failed:', error.message ?? error);
+    });
   }
 
   submit() {

@@ -20,6 +20,7 @@ import {
   StripeElementsOptions,
   StripeElements,
   StripeExpressCheckoutElement,
+  StripeExpressCheckoutElementAvailablePaymentMethodsChangeEvent,
   StripeExpressCheckoutElementOptions,
   StripeExpressCheckoutElementReadyEvent,
   StripeError,
@@ -79,6 +80,9 @@ export class StripeExpressCheckoutComponent implements OnInit, OnChanges, OnDest
   @Output() loaderror = new EventEmitter<NgxStripeExpressCheckoutElementLoadErrorEvent>();
   @Output() shippingaddresschange = new EventEmitter<StripeExpressCheckoutElementShippingAddressChangeEvent>();
   @Output() shippingratechange = new EventEmitter<StripeExpressCheckoutElementShippingRateChangeEvent>();
+  /** Emits when the wallets the Express Checkout Element can show change, e.g. to hide your own fallback button. */
+  @Output() availablepaymentmethodschange =
+    new EventEmitter<StripeExpressCheckoutElementAvailablePaymentMethodsChangeEvent>();
 
   elements!: StripeElements;
   state: 'notready' | 'starting' | 'ready' = 'notready';
@@ -162,6 +166,10 @@ export class StripeExpressCheckoutComponent implements OnInit, OnChanges, OnDest
     );
     this.element.on('shippingratechange', (ev: StripeExpressCheckoutElementShippingRateChangeEvent) =>
       this.shippingratechange.emit(ev)
+    );
+    this.element.on(
+      'availablepaymentmethodschange',
+      (ev: StripeExpressCheckoutElementAvailablePaymentMethodsChangeEvent) => this.availablepaymentmethodschange.emit(ev)
     );
 
     this.element.mount(this.stripeElementRef.nativeElement);

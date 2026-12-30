@@ -262,3 +262,25 @@ describe('StripePaymentElementComponent options updates (#333)', () => {
     expect(warn.mock.calls[0][0]).toContain('[ngx-stripe] wallets can only be set when the Payment Element is created');
   });
 });
+
+describe('StripePaymentElementComponent Stripe.js events', () => {
+  it.each([
+    'loaderstart',
+    'carddetailschange',
+    'savedpaymentmethodupdate',
+    'savedpaymentmethodremove',
+    'availablepaymentmethodschange'
+  ] as const)('forwards %s', async (eventType) => {
+    const { cmp, paymentElement } = harness();
+    const received: unknown[] = [];
+    cmp[eventType].subscribe((ev: unknown) => received.push(ev));
+
+    await cmp.ngOnInit();
+
+    const calls = paymentElement.on.mock.calls.filter((call: unknown[]) => call[0] === eventType);
+    expect(calls).toHaveLength(1);
+    const event = { elementType: 'payment' };
+    (calls[0][1] as (ev: unknown) => void)(event);
+    expect(received).toEqual([event]);
+  });
+});

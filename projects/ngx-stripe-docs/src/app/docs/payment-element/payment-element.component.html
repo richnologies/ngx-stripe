@@ -384,6 +384,53 @@
           </tr>
           <tr>
             <td class="px-6 py-4  text-sm font-medium text-gray-900">
+              &#64;Output() <br />
+              loaderstart: EventEmitter&lt;void&gt;
+            </td>
+            <td class="px-6 py-4  text-sm text-gray-500">
+              Triggered when the loader UI is mounted to the DOM and ready to be displayed.
+            </td>
+          </tr>
+          <tr>
+            <td class="px-6 py-4  text-sm font-medium text-gray-900">
+              &#64;Output() <br />
+              carddetailschange: EventEmitter&lt;StripePaymentElementCardDetailsChangeEvent&gt;
+            </td>
+            <td class="px-6 py-4  text-sm text-gray-500">
+              Triggered when the details of the selected card change. Emits its brands and funding, or <code>loading: true</code> while Stripe looks them up.
+            </td>
+          </tr>
+          <tr>
+            <td class="px-6 py-4  text-sm font-medium text-gray-900">
+              &#64;Output() <br />
+              savedpaymentmethodupdate: EventEmitter&lt;StripePaymentElementSavedPaymentMethodUpdateEvent&gt;
+            </td>
+            <td class="px-6 py-4  text-sm text-gray-500">
+              Triggered when the customer updates a saved payment method.
+            </td>
+          </tr>
+          <tr>
+            <td class="px-6 py-4  text-sm font-medium text-gray-900">
+              &#64;Output() <br />
+              savedpaymentmethodremove: EventEmitter&lt;StripePaymentElementSavedPaymentMethodRemoveEvent&gt;
+            </td>
+            <td class="px-6 py-4  text-sm text-gray-500">
+              Triggered when the customer removes a saved payment method.
+            </td>
+          </tr>
+          <tr>
+            <td class="px-6 py-4  text-sm font-medium text-gray-900">
+              &#64;Output() <br />
+              availablepaymentmethodschange: EventEmitter&lt;<br/>
+              StripePaymentElementAvailablePaymentMethodsChangeEvent<br/>
+              &gt;
+            </td>
+            <td class="px-6 py-4  text-sm text-gray-500">
+              Triggered when the payment methods the Payment Element can show change.
+            </td>
+          </tr>
+          <tr>
+            <td class="px-6 py-4  text-sm font-medium text-gray-900">
               element: StripePaymentElement
             </td>
             <td class="px-6 py-4  text-sm text-gray-500">

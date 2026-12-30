@@ -23,7 +23,8 @@ import {
   StripeCardElement,
   StripeElements,
   StripeCardElementChangeEvent,
-  StripeCardElementUpdateOptions
+  StripeCardElementUpdateOptions,
+  StripeError
 } from '@stripe/stripe-js';
 
 import { NgxStripeElementLoadingTemplateDirective } from '../directives/stripe-element-loading-template.directive';
@@ -70,6 +71,9 @@ export class StripeCardComponent implements OnInit, OnChanges, OnDestroy {
   @Output() focus = new EventEmitter<void>();
   @Output() ready = new EventEmitter<void>();
   @Output() escape = new EventEmitter<void>();
+  @Output() loaderror = new EventEmitter<{ elementType: 'card'; error: StripeError }>();
+  /** Emits when the card networks the Element can offer change, e.g. for co-badged cards. */
+  @Output() networkschange = new EventEmitter<{ elementType: 'card' }>();
 
   elements!: StripeElements;
   state: 'notready' | 'starting' | 'ready' = 'notready';
@@ -148,6 +152,8 @@ export class StripeCardComponent implements OnInit, OnChanges, OnDestroy {
     this.element.on('focus', () => this.focus.emit());
     this.element.on('ready', () => this.ready.emit());
     this.element.on('escape', () => this.escape.emit());
+    this.element.on('loaderror', (ev) => this.loaderror.emit(ev));
+    this.element.on('networkschange', (ev) => this.networkschange.emit(ev));
 
     this.element.mount(this.stripeElementRef.nativeElement);
 

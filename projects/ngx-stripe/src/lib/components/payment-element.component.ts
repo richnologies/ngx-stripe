@@ -20,6 +20,10 @@ import {
   StripeElementsOptions,
   StripeError,
   StripePaymentElement,
+  StripePaymentElementAvailablePaymentMethodsChangeEvent,
+  StripePaymentElementCardDetailsChangeEvent,
+  StripePaymentElementSavedPaymentMethodRemoveEvent,
+  StripePaymentElementSavedPaymentMethodUpdateEvent,
   StripePaymentElementChangeEvent,
   StripePaymentElementFieldChangeEvent,
   StripePaymentElementOptions
@@ -71,6 +75,16 @@ export class StripePaymentElementComponent implements OnInit, OnChanges, OnDestr
     elementType: 'payment';
     error: StripeError;
   }>();
+  /** Emits when the loader UI is mounted and ready to be displayed. */
+  @Output() loaderstart = new EventEmitter<{ elementType: 'payment' }>();
+  /** Emits the brands and funding of the card the customer selects or types. */
+  @Output() carddetailschange = new EventEmitter<StripePaymentElementCardDetailsChangeEvent>();
+  /** Emits when the customer updates a saved payment method. */
+  @Output() savedpaymentmethodupdate = new EventEmitter<StripePaymentElementSavedPaymentMethodUpdateEvent>();
+  /** Emits when the customer removes a saved payment method. */
+  @Output() savedpaymentmethodremove = new EventEmitter<StripePaymentElementSavedPaymentMethodRemoveEvent>();
+  /** Emits when the payment methods the Payment Element can show change. */
+  @Output() availablepaymentmethodschange = new EventEmitter<StripePaymentElementAvailablePaymentMethodsChangeEvent>();
   private readonly fieldChangeEmitter = new SubscriberAwareEmitter<StripePaymentElementFieldChangeEvent>(() =>
     this.listenForFieldChange()
   );
@@ -216,6 +230,11 @@ export class StripePaymentElementComponent implements OnInit, OnChanges, OnDestr
     this.element.on('ready', (ev) => this.ready.emit(ev));
     this.element.on('escape', (ev) => this.escape.emit(ev));
     this.element.on('loaderror', (ev) => this.loaderror.emit(ev));
+    this.element.on('loaderstart', (ev) => this.loaderstart.emit(ev));
+    this.element.on('carddetailschange', (ev) => this.carddetailschange.emit(ev));
+    this.element.on('savedpaymentmethodupdate', (ev) => this.savedpaymentmethodupdate.emit(ev));
+    this.element.on('savedpaymentmethodremove', (ev) => this.savedpaymentmethodremove.emit(ev));
+    this.element.on('availablepaymentmethodschange', (ev) => this.availablepaymentmethodschange.emit(ev));
     this.listenForFieldChange();
 
     this.element.mount(this.stripeElementRef.nativeElement);
