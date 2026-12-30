@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 22.10.4 - 2026-12-30
+
+- Sync with `@stripe/stripe-js` 10.5.1 (workspace). The peer stays `>=10.3.0 <11`
+- Add the `(availablepaymentmethodschange)` output to `ngx-stripe-express-checkout` and `ngx-stripe-payment`: emits which payment methods the Element can show
+- Stripe.js 10.4 types: Payment Element `change` events and Checkout `CheckoutFormValues` can carry `billingDetails.name`; the Checkout Express Checkout Element (`initCheckoutElementsSdk`) gets `availablepaymentmethodschange`. Both come straight from `@stripe/stripe-js`, no ngx-stripe change needed
+- Add outputs for Stripe.js events ngx-stripe did not forward yet:
+  - `ngx-stripe-payment`: `(loaderstart)`, `(carddetailschange)`, `(savedpaymentmethodupdate)` and `(savedpaymentmethodremove)`
+  - `ngx-stripe-card` and `ngx-stripe-card-number`: `(loaderror)` and `(networkschange)`
+  - `ngx-stripe-issuing-card-number-display`: `(ready)`
+- `ngx-stripe-elements`: Stripe.js 10.5 resolves `elements.update()` with `{ error }` when an update fails. `update()` now returns whatever the installed `@stripe/stripe-js` declares, and a failed update triggered by `[elementsOptions]` logs a warning in dev mode
+- Stripe.js 10.5 types that pass straight through: `PaymentMethod.Card.wallet` is typed per wallet, and the Checkout Form gets `amountSummary.expanded`
+
 ## 22.10.3 - 2026-11-23
 
 - Add `ng add ngx-stripe`: installs `@stripe/stripe-js` and adds `provideNgxStripe()` to your app
