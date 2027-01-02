@@ -1,0 +1,92 @@
+# Weekly canary for main: build and test against the next Angular and the newest @stripe/stripe-js.
+# Each failure opens (or comments on) a GitHub issue labelled `canary`, and a green run closes it,
+# so a broken canary cannot fail silently for weeks.
+
+name: Weekly canary
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: canary
+  cancel-in-progress: false
+
+jobs:
+  canary:
+    name: ${{ matrix.title }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: angular
+            title: Angular next
+          - target: stripe
+            title: '@stripe/stripe-js latest'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Swap in ${{ matrix.title }}
+        id: swap
+        run: node scripts/canary-install.mjs ${{ matrix.target }}
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Pack smoke (public API in tarball)
+        run: npm run pack:smoke
+
+      - name: Public API snapshot
+        run: npm run check:public-api
+
+      - name: Stripe method drift
+        run: npm run check:stripe-drift
+
+      - name: Build docs
+        run: npm run build:app
+
+      - name: Open or update the canary issue
+        if: failure() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: 'Weekly canary failing: ${{ matrix.title }}'
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          VERSIONS: ${{ steps.swap.outputs.table }}
+        run: |
+          gh label create canary --color FBCA04 --description 'Weekly canary against upcoming Angular / Stripe.js' 2>/dev/null || true
+          body=$(printf 'The weekly canary failed on `main`.\n\nRun: %s\n\n%s\n' "$RUN_URL" "${VERSIONS:-Versions were not resolved (the install step failed).}")
+          number=$(gh issue list --label canary --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$TITLE" --label canary --body "$body"
+          fi
+
+      - name: Close the canary issue when green again
+        if: success() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: 'Weekly canary failing: ${{ matrix.title }}'
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          number=$(gh issue list --label canary --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue close "$number" --comment "Passing again: $RUN_URL"
+          fi
